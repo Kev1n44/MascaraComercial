@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNL Comercial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #3a7bd5, #00d2ff);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #3a7bd5;
+        }
+        
+        h1 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #3a7bd5;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        .case-counter {
+            background-color: #1a2a6c;
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* Estilos para la máscara y silueta */
+        .mask-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin: 30px 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+        }
+        
+        .case-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.8s ease;
+            z-index: 2;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .silhouette-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+        
+        .silhouette {
+            width: 200px;
+            height: 280px;
+            position: relative;
+        }
+        
+        .silhouette-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: brightness(0) opacity(0.7);
+        }
+        
+        .fragment {
+            position: absolute;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #1a2a6c;
+            font-weight: bold;
+        }
+        
+        .fragment:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        
+        .fragment-text {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 5px;
+            padding: 5px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            max-width: 150px;
+            word-wrap: break-word;
+            text-align: center;
+        }
+        
+        /* Área para escribir emociones */
+        .emotion-section {
+            margin: 25px 0;
+        }
+        
+        .section-title {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .emotion-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #3a7bd5;
+            border-radius: 10px;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 80px;
+            transition: border-color 0.3s;
+        }
+        
+        .emotion-input:focus {
+            outline: none;
+            border-color: #1a2a6c;
+            box-shadow: 0 0 0 3px rgba(26, 42, 108, 0.1);
+        }
+        
+        /* Selector de fragmentos */
+        .fragment-selector {
+            margin: 25px 0;
+        }
+        
+        .selector-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        select {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 2px solid #3a7bd5;
+            background-color: white;
+            font-size: 1rem;
+            color: #1a2a6c;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #1a2a6c;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            background: linear-gradient(to right, #3a7bd5, #00d2ff);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-next {
+            margin: 30px auto 0;
+            display: block;
+            background: linear-gradient(to right, #1a2a6c, #3a7bd5);
+        }
+        
+        .instructions {
+            background-color: #f0f7ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 5px solid #3a7bd5;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .instructions h3 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        .slider-indicator {
+            text-align: center;
+            margin-top: 15px;
+            color: #3a7bd5;
+            font-weight: 500;
+        }
+        
+        .case-info {
+            background-color: #e8f4ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #00d2ff;
+        }
+        
+        .case-info h3 {
+            color: #1a2a6c;
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .mask-container {
+                height: 250px;
+            }
+            
+            .case-text {
+                padding: 20px;
+                font-size: 1rem;
+            }
+            
+            .silhouette {
+                width: 150px;
+                height: 230px;
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .mask-sliding {
+            transform: translateX(-100%);
+        }
+        
+        /* Estilo alternativo si la imagen no carga */
+        .silhouette-alt {
+            fill: none;
+            stroke: #1a2a6c;
+            stroke-width: 3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> PNL Comercial</h1>
+            <p class="subtitle">Identificación de emociones y soluciones para creencias limitantes</p>
+            <div class="case-counter">Caso <span id="current-case">1</span> de 5</div>
+        </header>
+        
+        <div class="case-info">
+            <h3><i class="fas fa-user-md"></i> Contexto del cliente</h3>
+            <p id="case-context">Médico profesional que está preparándose para el examen de residencia. Lleva 2 intentos fallidos y tiene miedo de volver a fracasar.</p>
+        </div>
+        
+        <div class="mask-container" id="mask-container">
+            <div class="case-text" id="case-text">
+                <!-- El texto del caso se insertará aquí -->
+            </div>
+            <div class="silhouette-container">
+                <div class="silhouette" id="silhouette">
+                    <!-- La silueta se cargará aquí desde la imagen -->
+                    <img src="Silueta.png" alt="Silueta humana" class="silhouette-img" onerror="this.onerror=null; this.style.display='none'; document.getElementById('silhouette-svg').style.display='block';">
+                    <!-- SVG de respaldo en caso de que la imagen no cargue -->
+                    <svg id="silhouette-svg" viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                        <path class="silhouette-alt" d="M100,40 C130,40 160,60 160,100 C160,140 140,180 100,200 C60,180 40,140 40,100 C40,60 70,40 100,40 Z" />
+                        <path class="silhouette-alt" d="M80,200 L80,260 C80,270 90,270 100,270 C110,270 120,270 120,260 L120,200" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <p class="slider-indicator"><i class="fas fa-hand-point-up"></i> Haz clic en la máscara y desliza hacia la izquierda para revelar la silueta</p>
+        
+        <div class="emotion-section">
+            <h2 class="section-title"><i class="fas fa-heart"></i> Emoción oculta detrás de la máscara</h2>
+            <textarea class="emotion-input" id="emotion-input" placeholder="Escribe aquí la emoción real que crees que se esconde detrás del malestar del cliente..."></textarea>
+        </div>
+        
+        <div class="fragment-selector">
+            <h2 class="section-title"><i class="fas fa-puzzle-piece"></i> Soluciones fragmentadas</h2>
+            <div class="selector-wrapper">
+                <label for="fragment-select">Dividir la silueta en:</label>
+                <select id="fragment-select">
+                    <option value="1">1 fragmento</option>
+                    <option value="2">2 fragmentos</option>
+                    <option value="3" selected>3 fragmentos</option>
+                    <option value="4">4 fragmentos</option>
+                    <option value="5">5 fragmentos</option>
+                    <option value="6">6 fragmentos</option>
+                    <option value="7">7 fragmentos</option>
+                    <option value="8">8 fragmentos</option>
+                    <option value="9">9 fragmentos</option>
+                    <option value="10">10 fragmentos</option>
+                </select>
+                <button class="btn" id="apply-fragments"><i class="fas fa-cut"></i> Aplicar división</button>
+            </div>
+        </div>
+        
+        <button class="btn btn-next" id="next-case">
+            <i class="fas fa-arrow-right"></i> Siguiente caso
+        </button>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Instrucciones para el asesor</h3>
+            <ol>
+                <li>Lee atentamente el caso del cliente médico que está preparándose para el examen de residencia.</li>
+                <li>Haz clic en la máscara y arrastra hacia la izquierda para revelar la silueta humana.</li>
+                <li>En el área de texto, escribe la emoción que crees que realmente está experimentando el cliente detrás de su queja.</li>
+                <li>Selecciona en cuántos fragmentos quieres dividir la silueta (cada fragmento representará una solución).</li>
+                <li>Haz clic en cada fragmento de la silueta para escribir una posible solución para el caso.</li>
+                <li>Cuando termines, pasa al siguiente caso para continuar con la práctica.</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // Casos de ejemplo basados en el contexto proporcionado
+        const cases = [
+            {
+                context: "Médico recién graduado, primer intento para el examen de residencia. Tiene miedo al fracaso y siente que no está preparado a pesar de haber estudiado mucho.",
+                text: "Llevo meses estudiando 10 horas diarias, pero siento que no avanzo. Cada vez que intento resolver preguntas de años anteriores, me bloqueo. Mis amigos parecen entender todo más rápido y yo me quedo atrás. Siento que no sirvo para esto y que voy a defraudar a mi familia que tanto ha invertido en mi educación."
+            },
+            {
+                context: "Médico con 3 intentos fallidos. Trabaja en un hospital público con muchas horas, lo que le dificulta la preparación. Tiene baja autoestima y cree que 'no es lo suficientemente inteligente'.",
+                text: "Ya van tres veces que lo intento y siempre quedo por debajo del puntaje requerido. Veo a compañeros que estudiaron conmigo y ya son residentes, mientras yo sigo estancado. Me duele admitirlo, pero cada vez que veo los libros me invade una sensación de impotencia. Quizás no estoy hecho para una especialidad y debería conformarme con ser médico general."
+            },
+            {
+                context: "Médico que dejó pasar 2 años después de graduarse y ahora quiere intentar el examen. Tiene miedo de haber olvidado demasiado y siente que es 'demasiado tarde' para prepararse adecuadamente.",
+                text: "Después de graduarme, trabajé en una clínica rural por dos años y no pude estudiar. Ahora que quiero intentar el examen, siento que he olvidado todo lo básico. Los cursos de preparación parecen avanzar demasiado rápido para mí. A mis 30 años, veo a compañeros más jóvenes que parecen absorber el conocimiento más fácilmente y me pregunto si ya pasó mi momento."
+            },
+            {
+                context: "Médico con buen conocimiento teórico pero que se bloquea en exámenes simulados y situaciones de presión. Tiene pánico a las entrevistas y pruebas psicotécnicas.",
+                text: "Cuando estudio solo en casa, entiendo los conceptos y resuelvo problemas. Pero en cuanto hago un simulacro o pienso en el examen real, mi mente se queda en blanco. En las entrevistas anteriores, tartamudeé y no pude articular mis ideas. Siento que soy mi peor enemigo y que mi nerviosismo me va a costar otra oportunidad."
+            },
+            {
+                context: "Médico que ha probado múltiples cursos de preparación sin éxito. Siente que ha gastado mucho dinero y tiempo sin resultados, y duda de la efectividad de cualquier nuevo método.",
+                text: "He invertido millones en diferentes cursos, materiales y tutores. Cada uno promete ser 'el método definitivo' pero al final, sigo sin mejorar mi puntaje. Ya no confío en las promesas de las academias. Mi familia me dice que siga intentando, pero siento que estoy perdiendo el tiempo y el dinero. ¿Realmente hay algo que pueda ayudarme o simplemente debo aceptar que no lo lograré?"
+            }
+        ];
+
+        // Variables de estado
+        let currentCaseIndex = 0;
+        let isMaskSlid = false;
+        let fragments = [];
+        let fragmentCount = 3;
+        let isDragging = false;
+        let startX = 0;
+        let currentTranslate = 0;
+        let previousTranslate = 0;
+
+        // Elementos del DOM
+        const caseTextElement = document.getElementById('case-text');
+        const caseContextElement = document.getElementById('case-context');
+        const currentCaseElement = document.getElementById('current-case');
+        const maskContainer = document.getElementById('mask-container');
+        const silhouetteElement = document.getElementById('silhouette');
+        const emotionInput = document.getElementById('emotion-input');
+        const fragmentSelect = document.getElementById('fragment-select');
+        const applyFragmentsButton = document.getElementById('apply-fragments');
+        const nextCaseButton = document.getElementById('next-case');
+
+        // Inicializar la aplicación
+        function initApp() {
+            loadCase(currentCaseIndex);
+            setupEventListeners();
+            createFragments(fragmentCount);
+            
+            // Verificar si la imagen de silueta cargó correctamente
+            setTimeout(() => {
+                const silhouetteImg = document.querySelector('.silhouette-img');
+                const silhouetteSvg = document.getElementById('silhouette-svg');
+                
+                // Si la imagen no cargó (tiene dimensiones 0x0), mostrar el SVG
+                if (silhouetteImg.naturalWidth === 0) {
+                    silhouetteImg.style.display = 'none';
+                    silhouetteSvg.style.display = 'block';
+                }
+            }, 1000);
+        }
+
+        // Cargar un caso específico
+        function loadCase(index) {
+            const currentCase = cases[index];
+            caseTextElement.textContent = currentCase.text;
+            caseContextElement.textContent = currentCase.context;
+            currentCaseElement.textContent = index + 1;
+            
+            // Resetear estado
+            resetMask();
+            emotionInput.value = '';
+            fragmentSelect.value = '3';
+            fragmentCount = 3;
+            
+            // Recrear fragmentos
+            createFragments(fragmentCount);
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Eventos para deslizar la máscara
+            maskContainer.addEventListener('mousedown', startDrag);
+            maskContainer.addEventListener('touchstart', startDragTouch);
+            maskContainer.addEventListener('mouseup', endDrag);
+            maskContainer.addEventListener('touchend', endDrag);
+            maskContainer.addEventListener('mousemove', drag);
+            maskContainer.addEventListener('touchmove', dragTouch);
+            
+            // Prevenir arrastre predeterminado en touch
+            maskContainer.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+            }, { passive: false });
+            
+            // Botón para aplicar fragmentos
+            applyFragmentsButton.addEventListener('click', () => {
+                fragmentCount = parseInt(fragmentSelect.value);
+                createFragments(fragmentCount);
+            });
+            
+            // Botón para siguiente caso
+            nextCaseButton.addEventListener('click', () => {
+                currentCaseIndex = (currentCaseIndex + 1) % cases.length;
+                loadCase(currentCaseIndex);
+            });
+        }
+
+        // Funciones para el arrastre de la máscara
+        function startDrag(e) {
+            isDragging = true;
+            startX = e.clientX;
+            maskContainer.style.cursor = 'grabbing';
+        }
+
+        function startDragTouch(e) {
+            isDragging = true;
+            startX = e.touches[0].clientX;
+        }
+
+        function endDrag() {
+            isDragging = false;
+            maskContainer.style.cursor = 'pointer';
+            
+            // Si se arrastró lo suficiente, deslizar completamente
+            if (currentTranslate < -50 && !isMaskSlid) {
+                slideMask();
+            } else if (currentTranslate > 50 && isMaskSlid) {
+                resetMask();
+            } else {
+                // Si no se arrastró lo suficiente, regresar a la posición original
+                if (isMaskSlid) {
+                    currentTranslate = -100;
+                    setTransform();
+                } else {
+                    currentTranslate = 0;
+                    setTransform();
+                }
+            }
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            
+            const x = e.clientX;
+            const diff = x - startX;
+            
+            // Si la máscara no se ha deslizado completamente
+            if (!isMaskSlid) {
+                currentTranslate = Math.max(-100, Math.min(0, previousTranslate + diff * 0.5));
+            } else {
+                currentTranslate = Math.max(-100, Math.min(0, previousTranslate + diff * 0.5));
+            }
+            
+            setTransform();
+        }
+
+        function dragTouch(e) {
+            if (!isDragging) return;
+            
+            const x = e.touches[0].clientX;
+            const diff = x - startX;
+            
+            // Si la máscara no se ha deslizado completamente
+            if (!isMaskSlid) {
+                currentTranslate = Math.max(-100, Math.min(0, previousTranslate + diff * 0.5));
+            } else {
+                currentTranslate = Math.max(-100, Math.min(0, previousTranslate + diff * 0.5));
+            }
+            
+            setTransform();
+        }
+
+        function setTransform() {
+            caseTextElement.style.transform = `translateX(${currentTranslate}%)`;
+        }
+
+        function slideMask() {
+            isMaskSlid = true;
+            currentTranslate = -100;
+            previousTranslate = -100;
+            caseTextElement.style.transform = `translateX(-100%)`;
+            caseTextElement.classList.add('mask-sliding');
+        }
+
+        function resetMask() {
+            isMaskSlid = false;
+            currentTranslate = 0;
+            previousTranslate = 0;
+            caseTextElement.style.transform = `translateX(0%)`;
+            caseTextElement.classList.remove('mask-sliding');
+        }
+
+        // Crear fragmentos en la silueta
+        function createFragments(count) {
+            // Limpiar fragmentos anteriores
+            silhouetteElement.querySelectorAll('.fragment').forEach(f => f.remove());
+            fragments = [];
+            
+            // Obtener dimensiones de la silueta
+            const silhouetteWidth = 200;
+            const silhouetteHeight = 280;
+            
+            // Crear nuevos fragmentos
+            for (let i = 0; i < count; i++) {
+                const fragment = document.createElement('div');
+                fragment.className = 'fragment';
+                fragment.dataset.index = i;
+                
+                // Calcular posición y tamaño según el número de fragmentos
+                let fragmentWidth, fragmentHeight, top, left;
+                
+                if (count <= 3) {
+                    // Para pocos fragmentos, dividir verticalmente
+                    fragmentWidth = silhouetteWidth;
+                    fragmentHeight = silhouetteHeight / count;
+                    top = i * fragmentHeight;
+                    left = 0;
+                } else if (count <= 6) {
+                    // Para más fragmentos, crear una cuadrícula 2xN
+                    const rows = Math.ceil(count / 2);
+                    fragmentWidth = silhouetteWidth / 2;
+                    fragmentHeight = silhouetteHeight / rows;
+                    
+                    const row = Math.floor(i / 2);
+                    const col = i % 2;
+                    
+                    top = row * fragmentHeight;
+                    left = col * fragmentWidth;
+                } else {
+                    // Para muchos fragmentos, crear una cuadrícula 3xN
+                    const rows = Math.ceil(count / 3);
+                    fragmentWidth = silhouetteWidth / 3;
+                    fragmentHeight = silhouetteHeight / rows;
+                    
+                    const row = Math.floor(i / 3);
+                    const col = i % 3;
+                    
+                    top = row * fragmentHeight;
+                    left = col * fragmentWidth;
+                }
+                
+                // Ajustar posición y tamaño
+                fragment.style.width = `${fragmentWidth}px`;
+                fragment.style.height = `${fragmentHeight}px`;
+                fragment.style.top = `${top}px`;
+                fragment.style.left = `${left}px`;
+                
+                // Añadir número del fragmento
+                const number = document.createElement('div');
+                number.className = 'fragment-text';
+                number.textContent = `Fragmento ${i + 1}`;
+                fragment.appendChild(number);
+                
+                // Evento para hacer clic en el fragmento
+                fragment.addEventListener('click', () => {
+                    const solution = prompt(`Escribe una solución para el Fragmento ${i + 1}:`);
+                    if (solution && solution.trim() !== '') {
+                        number.textContent = solution;
+                        fragments[i] = solution;
+                        fragment.style.backgroundColor = 'rgba(58, 123, 213, 0.2)';
+                        fragment.style.border = '2px dashed #3a7bd5';
+                    }
+                });
+                
+                silhouetteElement.appendChild(fragment);
+                fragments.push('');
+            }
+        }
+
+        // Inicializar la aplicación cuando se carga la página
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
